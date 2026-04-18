@@ -21,6 +21,6 @@ else:
     cv2.imwrite(save_path, img)
     print(f"图像已保存至: {save_path}")
 
-    # 等待按键，0 表示无限等待，然后关闭所有窗口
+    # 等待按键
     cv2.waitKey(0)
     cv2.destroyAllWindows()

@@ -58,10 +58,14 @@ cv2.line(
     thickness=5
 )
 
-# 显示结果
-cv2.imshow("My Drawing", img)
+# 保存图片（关键修改）
+output_dir = os.path.join(base_path, "output")
+if not os.path.exists(output_dir):
+    os.makedirs(output_dir)
+
+save_path = os.path.join(output_dir, "my_drawing.png")
+cv2.imwrite(save_path, img)
+print("✅ 图片已成功保存到：", save_path)
+
 cv2.waitKey(0)
 cv2.destroyAllWindows()
-
-# 保存图片
-cv2.imwrite("output/my_drawing.png", img)
